@@ -67,42 +67,196 @@ function EnduroWorkshopSvg({ activePart }) {
         <mask id="mask-wheels">
           <rect x="0" y="0" width="960" height="560" fill="black" />
           <circle cx="262.6" cy="398.0" r="109" fill="white" />
-          <circle cx="700.7" cy="397.5" r="105" fill="white" />
+          <circle cx="700.7" cy="397.5" r="106" fill="white" />
+          {/* Exclude rear cassette, caliper, derailleur, chain & rear stays */}
+          <circle cx="262.6" cy="398.0" r="40" fill="black" />
+          <ellipse cx="264" cy="358" rx="16" ry="10" fill="black" />
+          <line
+            x1="274"
+            y1="422"
+            x2="248"
+            y2="474"
+            stroke="black"
+            strokeWidth="28"
+            strokeLinecap="round"
+          />
+          <line
+            x1="262"
+            y1="378"
+            x2="416"
+            y2="398"
+            stroke="black"
+            strokeWidth="9"
+            strokeLinecap="round"
+          />
+          <line
+            x1="252"
+            y1="478"
+            x2="416"
+            y2="434"
+            stroke="black"
+            strokeWidth="9"
+            strokeLinecap="round"
+          />
+          <line
+            x1="280"
+            y1="386"
+            x2="414"
+            y2="324"
+            stroke="black"
+            strokeWidth="22"
+            strokeLinecap="round"
+          />
+          <line
+            x1="286"
+            y1="408"
+            x2="406"
+            y2="417"
+            stroke="black"
+            strokeWidth="22"
+            strokeLinecap="round"
+          />
+          {/* Exclude front rotor, caliper & ZEB fork lower leg */}
+          <circle cx="700.7" cy="397.5" r="39" fill="black" />
+          <ellipse cx="672" cy="397" rx="15" ry="20" fill="black" />
+          <line
+            x1="627"
+            y1="282"
+            x2="695"
+            y2="394"
+            stroke="black"
+            strokeWidth="30"
+            strokeLinecap="round"
+          />
         </mask>
 
         <mask id="mask-tubeless">
           <rect x="0" y="0" width="960" height="560" fill="black" />
-          <circle cx="262.6" cy="398.0" r="137" fill="white" />
-          <circle cx="262.6" cy="398.0" r="103" fill="black" />
+          <circle cx="262.6" cy="398.0" r="136" fill="white" />
+          <circle cx="262.6" cy="398.0" r="105" fill="black" />
           <circle cx="700.7" cy="397.5" r="133" fill="white" />
-          <circle cx="700.7" cy="397.5" r="99" fill="black" />
+          <circle cx="700.7" cy="397.5" r="103" fill="black" />
+          {/* Exclude rear stays & ZEB fork crossing over the tires */}
+          <line
+            x1="280"
+            y1="386"
+            x2="414"
+            y2="324"
+            stroke="black"
+            strokeWidth="22"
+            strokeLinecap="round"
+          />
+          <line
+            x1="286"
+            y1="408"
+            x2="406"
+            y2="417"
+            stroke="black"
+            strokeWidth="22"
+            strokeLinecap="round"
+          />
+          <line
+            x1="627"
+            y1="282"
+            x2="695"
+            y2="394"
+            stroke="black"
+            strokeWidth="30"
+            strokeLinecap="round"
+          />
         </mask>
 
         <mask id="mask-brakes">
           <rect x="0" y="0" width="960" height="560" fill="black" />
-          <circle cx="694" cy="396" r="52" fill="white" />
-          <circle cx="268" cy="388" r="46" fill="white" />
-          <rect x="560" y="130" width="84" height="58" rx="14" fill="white" />
+          {/* Exact 203mm front disc rotor (r=38.5) + front caliper */}
+          <circle cx="700.7" cy="397.5" r="38.5" fill="white" />
+          <ellipse cx="672" cy="397" rx="13" ry="18" fill="white" />
+          {/* Exclude ZEB fork lower leg & front axle cap */}
+          <line
+            x1="646"
+            y1="318"
+            x2="692"
+            y2="391"
+            stroke="black"
+            strokeWidth="22"
+            strokeLinecap="round"
+          />
+          <circle cx="700.7" cy="397.5" r="14" fill="black" />
+          {/* Rear brake caliper peeking above rear dropout */}
+          <ellipse cx="264" cy="358" rx="14" ry="8" fill="white" />
+          {/* Brake lever & curved front brake hose */}
+          <rect x="596" y="144" width="44" height="28" rx="8" fill="white" />
+          <path
+            d="M624 174 Q681 200 680 278"
+            fill="none"
+            stroke="white"
+            strokeWidth="6"
+            strokeLinecap="round"
+          />
         </mask>
 
         <mask id="mask-hubs">
           <rect x="0" y="0" width="960" height="560" fill="black" />
-          <circle cx="262.6" cy="398.0" r="24" fill="white" />
-          <circle cx="700.7" cy="397.5" r="22" fill="white" />
+          <circle cx="262.6" cy="398.0" r="16" fill="white" />
+          <circle cx="700.7" cy="397.5" r="15" fill="white" />
         </mask>
 
         <mask id="mask-bb">
           <rect x="0" y="0" width="960" height="560" fill="black" />
-          <circle cx="416.0" cy="413.5" r="36" fill="white" />
-          <rect x="404" y="396" width="96" height="34" rx="16" fill="white" />
+          <circle cx="416.0" cy="413.5" r="28" fill="white" />
+          <rect x="412" y="403" width="68" height="22" rx="11" fill="white" />
         </mask>
 
         <mask id="mask-drivetrain">
           <rect x="0" y="0" width="960" height="560" fill="black" />
-          <circle cx="262.6" cy="398.0" r="46" fill="white" />
-          <circle cx="258" cy="442" r="36" fill="white" />
-          <path d="M262 356 L416 392 L416 402 L262 366 Z" fill="white" />
-          <path d="M416 432 L260 468 L260 478 L416 442 Z" fill="white" />
+          <circle cx="262.6" cy="398.0" r="39.5" fill="white" />
+          <line
+            x1="274"
+            y1="422"
+            x2="248"
+            y2="474"
+            stroke="white"
+            strokeWidth="26"
+            strokeLinecap="round"
+          />
+          <line
+            x1="262"
+            y1="378"
+            x2="416"
+            y2="398"
+            stroke="white"
+            strokeWidth="6"
+            strokeLinecap="round"
+          />
+          <line
+            x1="416"
+            y1="434"
+            x2="252"
+            y2="478"
+            stroke="white"
+            strokeWidth="6"
+            strokeLinecap="round"
+          />
+          {/* Exclude rear stays crossing over cassette */}
+          <line
+            x1="280"
+            y1="386"
+            x2="414"
+            y2="324"
+            stroke="black"
+            strokeWidth="17"
+            strokeLinecap="round"
+          />
+          <line
+            x1="286"
+            y1="408"
+            x2="406"
+            y2="417"
+            stroke="black"
+            strokeWidth="17"
+            strokeLinecap="round"
+          />
+          <circle cx="262.6" cy="398.0" r="14" fill="black" />
         </mask>
 
         <mask id="mask-frame">
