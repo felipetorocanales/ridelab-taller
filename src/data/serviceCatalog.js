@@ -9,7 +9,9 @@ export const SERVICE_CATEGORIES = [
   { value: "rodamientos", label: "Rodamientos" },
   { value: "ajustes", label: "Ajustes" },
   { value: "repuestos", label: "Repuestos" },
+  { value: "herramientas", label: "Herramientas" },
   { value: "neumaticos", label: "Neumáticos" },
+  { value: "ropa", label: "Ropa / Merch" },
   { value: "otro", label: "Otro" },
 ];
 

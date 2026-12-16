@@ -9,8 +9,11 @@ import {
   Cog,
   Disc,
   Droplets,
+  Hammer,
   Info,
+  Package,
   Settings,
+  Shirt,
   SlidersHorizontal,
   Sparkles,
   Wrench,
@@ -35,6 +38,9 @@ const ICON_MAP = {
   cog: Cog,
   sliders: SlidersHorizontal,
   settings: Settings,
+  hammer: Hammer,
+  package: Package,
+  shirt: Shirt,
   sparkles: Sparkles,
 };
 

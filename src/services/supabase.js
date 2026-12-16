@@ -203,37 +203,80 @@ export const subscribeToOrdersRealtime = (onChangeCallback) => {
 // -------------------------------------------------------------
 // Catálogo de Servicios en Supabase
 // -------------------------------------------------------------
-export const mapSupabaseToService = (row) => ({
-  id: row.id,
-  code: row.code || "",
-  name: row.name || "",
-  description: row.description || "",
-  price: Number(row.price) || 0,
-  priceLabel: row.price_label || "",
-  category: row.category || "mantencion",
-  showInLanding: Boolean(row.show_in_landing),
-  showInBooking: row.show_in_booking !== false,
-  showInQuickAdd: row.show_in_quick_add !== false,
-  active: row.active !== false,
-  sortOrder: Number(row.sort_order) || 0,
-  createdAt: row.created_at || new Date().toISOString(),
-});
+const HOTSPOT_MARKER_EXTRACT_RE = /\n?\[\[zona:([a-z0-9_-]+)\]\]/i;
+const HOTSPOT_MARKER_STRIP_RE = /\n?\[\[zona:[a-z0-9_-]+\]\]/gi;
 
-export const mapServiceToSupabase = (service) => ({
-  id: service.id,
-  code: service.code || "",
-  name: service.name || "",
-  description: service.description || "",
-  price: Number(service.price) || 0,
-  price_label: service.priceLabel || "",
-  category: service.category || "mantencion",
-  show_in_landing: Boolean(service.showInLanding),
-  show_in_booking: service.showInBooking !== false,
-  show_in_quick_add: service.showInQuickAdd !== false,
-  active: service.active !== false,
-  sort_order: Number(service.sortOrder) || 0,
-  updated_at: new Date().toISOString(),
-});
+export const extractHotspotZoneFromDescription = (rawDescription = "") => {
+  const str = String(rawDescription || "");
+  const match = str.match(HOTSPOT_MARKER_EXTRACT_RE);
+  const extractedZone = match ? match[1].trim() : "";
+  const cleanDescription = str.replace(HOTSPOT_MARKER_STRIP_RE, "").trim();
+  return { cleanDescription, extractedZone };
+};
+
+export const embedHotspotZoneInDescription = (cleanDescription = "", hotspotZone = "") => {
+  const clean = String(cleanDescription || "").replace(HOTSPOT_MARKER_STRIP_RE, "").trim();
+  const zone = String(hotspotZone || "").trim();
+  if (!zone) return clean;
+  return clean ? `${clean}\n[[zona:${zone}]]` : `[[zona:${zone}]]`;
+};
+
+const isMissingHotspotColumnError = (error) => {
+  const code = String(error?.code || "");
+  const msg = String(error?.message || "");
+  return code === "PGRST204" || code === "42703" || /hotspot_zone/i.test(msg);
+};
+
+export const mapSupabaseToService = (row) => {
+  const { cleanDescription, extractedZone } = extractHotspotZoneFromDescription(
+    row.description || ""
+  );
+  return {
+    id: row.id,
+    code: row.code || "",
+    name: row.name || "",
+    description: cleanDescription,
+    price: Number(row.price) || 0,
+    priceLabel: row.price_label || "",
+    category: row.category || "mantencion",
+    hotspotZone: (row.hotspot_zone || "").trim() || extractedZone || "",
+    showInLanding: Boolean(row.show_in_landing),
+    showInBooking: row.show_in_booking !== false,
+    showInQuickAdd: row.show_in_quick_add !== false,
+    active: row.active !== false,
+    sortOrder: Number(row.sort_order) || 0,
+    createdAt: row.created_at || new Date().toISOString(),
+  };
+};
+
+export const mapServiceToSupabase = (service, { includeHotspotColumn = true } = {}) => {
+  const { cleanDescription } = extractHotspotZoneFromDescription(service.description || "");
+  const cleanZone = (service.hotspotZone || "").trim();
+
+  const payload = {
+    id: service.id,
+    code: service.code || "",
+    name: service.name || "",
+    description: includeHotspotColumn
+      ? cleanDescription
+      : embedHotspotZoneInDescription(cleanDescription, cleanZone),
+    price: Number(service.price) || 0,
+    price_label: service.priceLabel || "",
+    category: service.category || "mantencion",
+    show_in_landing: Boolean(service.showInLanding),
+    show_in_booking: service.showInBooking !== false,
+    show_in_quick_add: service.showInQuickAdd !== false,
+    active: service.active !== false,
+    sort_order: Number(service.sortOrder) || 0,
+    updated_at: new Date().toISOString(),
+  };
+
+  if (includeHotspotColumn) {
+    payload.hotspot_zone = cleanZone;
+  }
+
+  return payload;
+};
 
 export const fetchServicesFromSupabase = async () => {
   const client = getSupabaseClient();
@@ -252,8 +295,19 @@ export const fetchServicesFromSupabase = async () => {
 export const insertServiceToSupabase = async (service) => {
   const client = getSupabaseClient();
   if (!client) return null;
-  const payload = mapServiceToSupabase(service);
-  const { data, error } = await client.from("services").insert([payload]).select();
+
+  let { data, error } = await client
+    .from("services")
+    .insert([mapServiceToSupabase(service, { includeHotspotColumn: true })])
+    .select();
+
+  if (error && isMissingHotspotColumnError(error)) {
+    ({ data, error } = await client
+      .from("services")
+      .insert([mapServiceToSupabase(service, { includeHotspotColumn: false })])
+      .select());
+  }
+
   if (error) {
     console.error("Error inserting service to Supabase:", error);
     throw error;
@@ -264,12 +318,21 @@ export const insertServiceToSupabase = async (service) => {
 export const updateServiceInSupabase = async (service) => {
   const client = getSupabaseClient();
   if (!client) return null;
-  const payload = mapServiceToSupabase(service);
-  const { data, error } = await client
+
+  let { data, error } = await client
     .from("services")
-    .update(payload)
+    .update(mapServiceToSupabase(service, { includeHotspotColumn: true }))
     .eq("id", service.id)
     .select();
+
+  if (error && isMissingHotspotColumnError(error)) {
+    ({ data, error } = await client
+      .from("services")
+      .update(mapServiceToSupabase(service, { includeHotspotColumn: false }))
+      .eq("id", service.id)
+      .select());
+  }
+
   if (error) {
     console.error("Error updating service in Supabase:", error);
     throw error;

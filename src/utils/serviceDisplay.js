@@ -39,13 +39,25 @@ export const CATEGORY_META = {
     order: 7,
     label: "Repuestos",
     shortLabel: "Repuestos",
-    iconKey: "settings",
+    iconKey: "package",
+  },
+  herramientas: {
+    order: 8,
+    label: "Herramientas",
+    shortLabel: "Herramientas",
+    iconKey: "hammer",
   },
   neumaticos: {
-    order: 8,
+    order: 9,
     label: "Neumáticos",
     shortLabel: "Neumáticos",
     iconKey: "circle",
+  },
+  ropa: {
+    order: 10,
+    label: "Ropa & Merch",
+    shortLabel: "Ropa",
+    iconKey: "shirt",
   },
   otro: {
     order: 99,
@@ -69,9 +81,13 @@ export function sortServicesByCategory(services = []) {
 
 const BULLET_LINE_RE = /^(?:\*|-|•)\s+(.*)$/;
 const IMPORTANT_PREFIX_RE = /^importante\s*:\s*/i;
+const ZONE_MARKER_RE = /\n?\[\[zona:[a-z0-9_-]+\]\]/gi;
 
 export function parseServiceDescription(rawText) {
-  const normalized = (rawText || "").replace(/\r\n?/g, "\n").trim();
+  const normalized = (rawText || "")
+    .replace(/\r\n?/g, "\n")
+    .replace(ZONE_MARKER_RE, "")
+    .trim();
   if (!normalized) {
     return {
       subtitle: null,
