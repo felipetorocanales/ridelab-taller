@@ -31,7 +31,7 @@ function EnduroWorkshopSvg({ activePart }) {
   const partStroke = (part, normal = "#6b655d", lit = "#fcd34d") =>
     isLit(part) ? lit : normal;
 
-  const spokeAngles = [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330];
+  const spokeAngles = Array.from({ length: 16 }, (_, i) => i * 22.5);
 
   // Pegboard hole coordinates for tools wall
   const pegXs = [68, 92, 116, 140, 164, 188, 212, 236, 260];
@@ -467,31 +467,31 @@ function EnduroWorkshopSvg({ activePart }) {
         </text>
       </g>
 
-      {/* FOREGROUND: ENDURO MTB SILHOUETTE (shifted +20px downward) */}
+      {/* FOREGROUND: SCULPTED PROPAIN-STYLE ENDURO MTB SILHOUETTE */}
       <g transform="translate(0, 20)">
-        {/* Contact floor shadow */}
-        <ellipse cx="480" cy="486" rx="385" ry="18" fill="url(#bikeFloorShadow)" />
+        {/* Ground shadow */}
+        <ellipse cx="480" cy="488" rx="390" ry="16" fill="url(#bikeFloorShadow)" />
         <line
           x1="70"
-          y1="482"
+          y1="485"
           x2="890"
-          y2="482"
+          y2="485"
           stroke="#44403c"
-          strokeOpacity="0.35"
-          strokeWidth="1.5"
+          strokeOpacity="0.32"
+          strokeWidth="1.4"
           strokeDasharray="4 6"
         />
 
-        {/* 1. WHEELS (spokes + rims + tires) */}
+        {/* 1. WHEELS & AGGRESSIVE KNOBBY TIRES */}
         <g className="transition-opacity duration-200" style={partStyle("wheels")}>
-          {[220, 740].map((cx) => (
+          {[216, 744].map((cx) => (
             <g key={`wheel-${cx}`}>
               {spokeAngles.map((deg) => {
                 const rad = (deg * Math.PI) / 180;
                 const x1 = cx + Math.cos(rad) * 18;
-                const y1 = 345 + Math.sin(rad) * 18;
-                const x2 = cx + Math.cos(rad + 0.16) * 102;
-                const y2 = 345 + Math.sin(rad + 0.16) * 102;
+                const y1 = 352 + Math.sin(rad) * 18;
+                const x2 = cx + Math.cos(rad + 0.2) * 102;
+                const y2 = 352 + Math.sin(rad + 0.2) * 102;
                 return (
                   <line
                     key={deg}
@@ -500,75 +500,78 @@ function EnduroWorkshopSvg({ activePart }) {
                     x2={x2}
                     y2={y2}
                     stroke={partStroke("wheels", "#57534e", "#fbbf24")}
-                    strokeWidth="1.35"
-                    strokeOpacity={isLit("wheels") ? 0.9 : 0.65}
+                    strokeWidth="1.25"
+                    strokeOpacity={isLit("wheels") ? 0.92 : 0.62}
                   />
                 );
               })}
+              {/* Deep-profile Enduro rim */}
               <circle
                 cx={cx}
-                cy="345"
-                r="105"
+                cy="352"
+                r="104"
                 fill="none"
-                stroke={partStroke("wheels", "#78716c", "#fcd34d")}
-                strokeWidth="5"
+                stroke={partStroke("wheels", "#6b655d", "#fcd34d")}
+                strokeWidth="6"
               />
+              {/* Tire carcass */}
               <circle
                 cx={cx}
-                cy="345"
-                r="121"
+                cy="352"
+                r="118"
                 fill="none"
-                stroke={partColor("wheels", "#1c1917", "#b45309")}
-                strokeWidth="26"
+                stroke={partColor("wheels", "#181513", "#b45309")}
+                strokeWidth="23"
               />
+              {/* Knobby tire outer lugs */}
               <circle
                 cx={cx}
-                cy="345"
-                r="134"
+                cy="352"
+                r="131"
                 fill="none"
-                stroke={partStroke("wheels", "#44403c", "#f59e0b")}
-                strokeWidth="4.5"
-                strokeDasharray="8 7"
+                stroke={partStroke("wheels", "#3f3b36", "#f59e0b")}
+                strokeWidth="6.5"
+                strokeDasharray="5.5 5"
               />
             </g>
           ))}
         </g>
 
-        {/* 2. TUBELESS LAYER (tire bead + valve stems) */}
+        {/* 2. TUBELESS LAYER (bead seal + Presta valves) */}
         <g className="transition-opacity duration-200" style={partStyle("tubeless")}>
-          {[220, 740].map((cx, idx) => (
+          {[216, 744].map((cx, idx) => (
             <g key={`tubeless-${cx}`}>
               <circle
                 cx={cx}
-                cy="345"
-                r="110"
+                cy="352"
+                r="108"
                 fill="none"
                 stroke={partStroke("tubeless", "#57534e", "#fbbf24")}
                 strokeWidth={isLit("tubeless") ? "4" : "2"}
                 strokeDasharray={isLit("tubeless") ? "none" : "10 6"}
-                strokeOpacity={isLit("tubeless") ? 0.95 : 0.4}
+                strokeOpacity={isLit("tubeless") ? 0.95 : 0.38}
               />
               <circle
                 cx={cx}
-                cy="345"
-                r="130"
+                cy="352"
+                r="126"
                 fill="none"
                 stroke={partStroke("tubeless", "#3f3b36", "#f59e0b")}
                 strokeWidth={isLit("tubeless") ? "3.5" : "1.5"}
                 strokeOpacity={isLit("tubeless") ? 0.9 : 0.35}
               />
               <line
-                x1={idx === 1 ? cx + 74 : cx - 74}
-                y1="418"
-                x2={idx === 1 ? cx + 63 : cx - 63}
-                y2="407"
+                x1={idx === 1 ? cx + 73 : cx - 73}
+                y1="421"
+                x2={idx === 1 ? cx + 62 : cx - 62}
+                y2="410"
                 stroke={partStroke("tubeless", "#a8a29e", "#fde68a")}
                 strokeWidth="4"
                 strokeLinecap="round"
               />
               <circle
-                cx={idx === 1 ? cx + 62 : cx - 62}
-                cy="406"
+                cx={idx === 1 ? cx + 61 : cx - 61}
+                cy="409"
                 r="3.2"
                 fill={partColor("tubeless", "#d6d3d1", "#fef08a")}
               />
@@ -576,339 +579,383 @@ function EnduroWorkshopSvg({ activePart }) {
           ))}
         </g>
 
-        {/* 3. HYDRAULIC DISC BRAKES */}
+        {/* 3. HYDRAULIC DISC BRAKES (203mm/200mm rotors, calipers & curved hose) */}
         <g className="transition-opacity duration-200" style={partStyle("brakes")}>
+          {/* Rear rotor */}
           <circle
-            cx="220"
-            cy="345"
-            r="40"
+            cx="216"
+            cy="352"
+            r="41"
             fill="none"
             stroke={partStroke("brakes", "#78716c", "#fbbf24")}
             strokeWidth="5"
             strokeDasharray="11 4"
           />
           <circle
-            cx="220"
-            cy="345"
-            r="30"
+            cx="216"
+            cy="352"
+            r="29"
             fill="none"
             stroke={partStroke("brakes", "#57534e", "#f59e0b")}
             strokeWidth="2"
           />
+          {/* Rear caliper */}
           <path
-            d="M244 313 L264 319 L258 339 L240 331 Z"
-            fill={partColor("brakes", "#57534e", "#f59e0b")}
+            d="M236 306 L256 312 L250 332 L232 325 Z"
+            fill={partColor("brakes", "#4b4640", "#f59e0b")}
             stroke={partStroke("brakes", "#a8a29e", "#fde68a")}
             strokeWidth="1.5"
           />
 
+          {/* Front 203mm rotor */}
           <circle
-            cx="740"
-            cy="345"
-            r="46"
+            cx="744"
+            cy="352"
+            r="45"
             fill="none"
             stroke={partStroke("brakes", "#78716c", "#fbbf24")}
             strokeWidth="5.5"
             strokeDasharray="12 4"
           />
           <circle
-            cx="740"
-            cy="345"
-            r="35"
+            cx="744"
+            cy="352"
+            r="32"
             fill="none"
             stroke={partStroke("brakes", "#57534e", "#f59e0b")}
             strokeWidth="2"
           />
+          {/* Front caliper tucked behind ZEB lower leg */}
           <path
-            d="M694 306 L714 298 L720 322 L700 329 Z"
-            fill={partColor("brakes", "#57534e", "#f59e0b")}
+            d="M702 324 L722 318 L727 342 L707 348 Z"
+            fill={partColor("brakes", "#4b4640", "#f59e0b")}
             stroke={partStroke("brakes", "#a8a29e", "#fde68a")}
             strokeWidth="1.5"
           />
+          {/* Cockpit lever + front brake hose loop */}
           <path
-            d="M626 130 L648 139"
+            d="M624 140 L644 148"
             stroke={partStroke("brakes", "#78716c", "#fbbf24")}
-            strokeWidth="3.5"
+            strokeWidth="3.2"
+            strokeLinecap="round"
+          />
+          <path
+            d="M632 146 Q674 176 680 264"
+            fill="none"
+            stroke={partStroke("brakes", "#57534e", "#fbbf24")}
+            strokeWidth="2"
             strokeLinecap="round"
           />
         </g>
 
-        {/* 4. FULL-SUSPENSION ENDURO FRAME, FORK, ROCKER & REAR SHOCK */}
+        {/* 4. SCULPTED PROPAIN-STYLE CARBON FRAME, VERTICAL SHOCK & ZEB FORK */}
         <g className="transition-opacity duration-200" style={partStyle("frame")}>
-          <line
-            x1="220"
-            y1="345"
-            x2="442"
-            y2="355"
-            stroke={partColor("frame", "#3a3530", "#d97706")}
-            strokeWidth="14"
-            strokeLinecap="round"
-          />
-          <line
-            x1="220"
-            y1="345"
-            x2="372"
-            y2="232"
-            stroke={partColor("frame", "#3a3530", "#d97706")}
-            strokeWidth="11"
-            strokeLinecap="round"
-          />
-
+          {/* Sculpted Hydroformed Front Triangle with inner negative cutout */}
           <path
-            d="M442 355 L616 196 L598 158 L376 222 L366 178"
-            fill="none"
-            stroke={partColor("frame", "#332f2a", "#f59e0b")}
-            strokeWidth="22"
-            strokeLinecap="round"
+            fillRule="evenodd"
+            d="
+              M600 165
+              L620 174
+              L638 214
+              Q626 232 512 342
+              Q482 375 430 378
+              Q408 378 400 348
+              L376 244
+              L365 212
+              L381 208
+              Q394 242 414 252
+              Q466 250 538 206
+              Q574 184 600 165
+              Z
+              M594 192
+              Q548 224 478 265
+              Q430 274 410 274
+              L418 338
+              Q426 355 456 352
+              Q486 344 504 320
+              Q564 256 604 214
+              Z
+            "
+            fill={partColor("frame", "#2f2b27", "#f59e0b")}
+            stroke={partStroke("frame", "#6b655d", "#fde68a")}
+            strokeWidth="1.8"
             strokeLinejoin="round"
           />
-          <line
-            x1="442"
-            y1="355"
-            x2="366"
-            y2="178"
-            stroke={partColor("frame", "#332f2a", "#f59e0b")}
-            strokeWidth="18"
-            strokeLinecap="round"
-          />
-          <line
-            x1="372"
-            y1="196"
-            x2="404"
-            y2="218"
-            stroke={partColor("frame", "#292524", "#d97706")}
-            strokeWidth="9"
-            strokeLinecap="round"
-          />
-          <line
-            x1="595"
-            y1="150"
-            x2="620"
-            y2="205"
-            stroke={partColor("frame", "#44403c", "#fbbf24")}
-            strokeWidth="25"
-            strokeLinecap="round"
-          />
 
-          <polygon
-            points="366,232 438,236 410,256 382,250"
-            fill={partColor("frame", "#57534e", "#fcd34d")}
+          {/* Vertical Rear Shock & PRO10 Linkage behind seatmast */}
+          <path
+            d="M402 356 L444 344 L448 364 L406 372 Z"
+            fill={partColor("frame", "#3f3b36", "#d97706")}
+            stroke={partStroke("frame", "#78716c", "#fde68a")}
+            strokeWidth="1.3"
+          />
+          <path
+            d="M386 270 L438 280 L432 294 L388 286 Z"
+            fill={partColor("frame", "#44403c", "#fcd34d")}
             stroke={partStroke("frame", "#78716c", "#fef08a")}
+            strokeWidth="1.4"
+          />
+          <rect
+            x="418"
+            y="282"
+            width="16"
+            height="46"
+            rx="4"
+            fill={partColor("frame", "#221f1c", "#b45309")}
+            stroke={partStroke("frame", "#78716c", "#fde68a")}
             strokeWidth="1.5"
           />
-          <line
-            x1="436"
-            y1="240"
-            x2="526"
-            y2="286"
-            stroke={partStroke("frame", "#a8a29e", "#fde68a")}
-            strokeWidth="8"
-            strokeLinecap="round"
+          <rect
+            x="422"
+            y="326"
+            width="8"
+            height="24"
+            rx="2"
+            fill={partStroke("frame", "#a8a29e", "#fef08a")}
           />
-          <line
-            x1="448"
-            y1="246"
-            x2="496"
-            y2="271"
-            stroke={partStroke("frame", "#292524", "#b45309")}
-            strokeWidth="14"
-            strokeLinecap="round"
+          <rect
+            x="436"
+            y="310"
+            width="10"
+            height="30"
+            rx="4"
+            fill={partColor("frame", "#38342f", "#d97706")}
+            stroke={partStroke("frame", "#78716c", "#fcd34d")}
+            strokeWidth="1.3"
           />
-          <line
-            x1="444"
-            y1="261"
-            x2="478"
-            y2="278"
-            stroke={partStroke("frame", "#57534e", "#fbbf24")}
-            strokeWidth="8"
+
+          {/* Rear Triangle: straight diagonal seatstay & horizontal sculpted chainstay */}
+          <path
+            d="M216 352 L408 274 L414 287 L224 358 Z"
+            fill={partColor("frame", "#38342f", "#f59e0b")}
+            stroke={partStroke("frame", "#6b655d", "#fde68a")}
+            strokeWidth="1.5"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M216 352 L406 356 L408 370 L224 364 Z"
+            fill={partColor("frame", "#332f2a", "#d97706")}
+            stroke={partStroke("frame", "#6b655d", "#fde68a")}
+            strokeWidth="1.5"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M262 348 L368 352"
+            stroke={partStroke("frame", "#57534e", "#fcd34d")}
+            strokeWidth="4"
+            strokeDasharray="6 3"
             strokeLinecap="round"
           />
 
+          {/* Tall Dropper Seatpost & Slim Enduro Saddle */}
           <line
-            x1="366"
-            y1="178"
-            x2="352"
-            y2="130"
-            stroke={partStroke("frame", "#a8a29e", "#fcd34d")}
-            strokeWidth="9"
+            x1="368"
+            y1="210"
+            x2="342"
+            y2="142"
+            stroke={partStroke("frame", "#78716c", "#fcd34d")}
+            strokeWidth="8.5"
             strokeLinecap="round"
           />
-          <path
-            d="M302 126 Q348 118 396 130 L388 138 Q345 133 305 135 Z"
+          <rect
+            x="362"
+            y="206"
+            width="14"
+            height="7"
+            rx="2"
+            transform="rotate(-20 369 209)"
+            fill={partColor("frame", "#44403c", "#fbbf24")}
+          />
+          <rect
+            x="324"
+            y="146"
+            width="14"
+            height="9"
+            rx="2"
             fill={partColor("frame", "#292524", "#d97706")}
-            stroke={partStroke("frame", "#57534e", "#fbbf24")}
+            stroke={partStroke("frame", "#6b655d", "#fde68a")}
+            strokeWidth="1.2"
+          />
+          <path
+            d="M292 133 Q342 128 398 139 L392 145 Q344 139 296 141 Z"
+            fill={partColor("frame", "#24211e", "#d97706")}
+            stroke={partStroke("frame", "#6b655d", "#fbbf24")}
             strokeWidth="1.5"
           />
 
+          {/* Cockpit: Short CNC Stem + Riser Handlebar */}
           <line
-            x1="595"
-            y1="150"
-            x2="618"
-            y2="132"
+            x1="606"
+            y1="168"
+            x2="598"
+            y2="152"
             stroke={partColor("frame", "#44403c", "#fbbf24")}
-            strokeWidth="11"
-            strokeLinecap="round"
-          />
-          <path
-            d="M606 131 L624 126 L646 125"
-            fill="none"
-            stroke={partColor("frame", "#292524", "#fcd34d")}
-            strokeWidth="9"
-            strokeLinecap="round"
-          />
-
-          <line
-            x1="620"
-            y1="205"
-            x2="684"
-            y2="279"
-            stroke={partStroke("frame", "#a8a29e", "#fde68a")}
             strokeWidth="13"
             strokeLinecap="round"
           />
           <line
-            x1="680"
-            y1="274"
-            x2="740"
-            y2="345"
-            stroke={partColor("frame", "#3a3530", "#f59e0b")}
-            strokeWidth="19"
+            x1="598"
+            y1="150"
+            x2="616"
+            y2="142"
+            stroke={partColor("frame", "#38342f", "#fbbf24")}
+            strokeWidth="11"
+            strokeLinecap="round"
+          />
+          <path
+            d="M602 135 Q614 140 628 140 L638 144"
+            fill="none"
+            stroke={partColor("frame", "#262320", "#fcd34d")}
+            strokeWidth="8.5"
+            strokeLinecap="round"
+          />
+
+          {/* Beefy ZEB-Style Single-Crown Enduro Fork */}
+          <path
+            d="M618 206 L640 214 L636 226 L615 218 Z"
+            fill={partColor("frame", "#38342f", "#fbbf24")}
+            stroke={partStroke("frame", "#6b655d", "#fde68a")}
+            strokeWidth="1.4"
+          />
+          <line
+            x1="628"
+            y1="216"
+            x2="678"
+            y2="274"
+            stroke={partStroke("frame", "#57534e", "#fde68a")}
+            strokeWidth="14"
             strokeLinecap="round"
           />
           <path
             d="M674 268 Q696 258 702 280"
             fill="none"
             stroke={partColor("frame", "#44403c", "#fbbf24")}
-            strokeWidth="6"
+            strokeWidth="6.5"
             strokeLinecap="round"
           />
-
           <path
-            d="M442 355 L616 196 L598 158 L376 222"
-            fill="none"
-            stroke={partStroke("frame", "#57534e", "#fef08a")}
-            strokeWidth="1.4"
-            strokeOpacity="0.65"
+            d="M672 269 L688 263 L751 348 L737 356 Z"
+            fill={partColor("frame", "#38342f", "#f59e0b")}
+            stroke={partStroke("frame", "#6b655d", "#fde68a")}
+            strokeWidth="1.6"
+            strokeLinejoin="round"
           />
         </g>
 
-        {/* 5. DRIVETRAIN */}
+        {/* 5. DRIVETRAIN (Large 52T 12-speed cassette, chain & rear derailleur) */}
         <g className="transition-opacity duration-200" style={partStyle("drivetrain")}>
           <circle
-            cx="220"
-            cy="345"
-            r="42"
+            cx="216"
+            cy="352"
+            r="44"
             fill={partColor("drivetrain", "#292524", "#92400e")}
-            fillOpacity="0.7"
+            fillOpacity="0.72"
             stroke={partStroke("drivetrain", "#6b655d", "#fbbf24")}
             strokeWidth="2.5"
             strokeDasharray="6 3"
           />
           <circle
-            cx="220"
-            cy="345"
-            r="26"
+            cx="216"
+            cy="352"
+            r="28"
             fill="none"
             stroke={partStroke("drivetrain", "#57534e", "#fcd34d")}
             strokeWidth="2"
           />
           <line
-            x1="224"
-            y1="303"
-            x2="442"
-            y2="323"
+            x1="220"
+            y1="308"
+            x2="426"
+            y2="337"
             stroke={partStroke("drivetrain", "#78716c", "#fcd34d")}
-            strokeWidth="3.2"
+            strokeWidth="3"
             strokeDasharray="6 3"
           />
           <line
-            x1="442"
-            y1="387"
-            x2="274"
-            y2="416"
+            x1="426"
+            y1="391"
+            x2="210"
+            y2="428"
             stroke={partStroke("drivetrain", "#78716c", "#fcd34d")}
-            strokeWidth="3.2"
+            strokeWidth="3"
             strokeDasharray="6 3"
           />
           <path
-            d="M220 345 L248 374 L276 416 L262 422 L238 380 Z"
-            fill={partColor("drivetrain", "#44403c", "#f59e0b")}
+            d="M216 352 L226 384 L208 424 L196 419 L212 380 Z"
+            fill={partColor("drivetrain", "#3f3b36", "#f59e0b")}
             stroke={partStroke("drivetrain", "#78716c", "#fde68a")}
             strokeWidth="1.5"
           />
           <circle
-            cx="248"
-            cy="377"
-            r="7.5"
+            cx="219"
+            cy="386"
+            r="7"
             fill={partColor("drivetrain", "#292524", "#b45309")}
             stroke={partStroke("drivetrain", "#a8a29e", "#fef08a")}
-            strokeWidth="2"
+            strokeWidth="1.8"
           />
           <circle
-            cx="271"
-            cy="414"
+            cx="204"
+            cy="420"
             r="8.5"
             fill={partColor("drivetrain", "#292524", "#b45309")}
             stroke={partStroke("drivetrain", "#a8a29e", "#fef08a")}
-            strokeWidth="2"
+            strokeWidth="1.8"
           />
         </g>
 
-        {/* 6. BOTTOM BRACKET / MOTOR (EJE CENTRAL) */}
+        {/* 6. BOTTOM BRACKET & HORIZONTAL CRANKARM */}
         <g className="transition-opacity duration-200" style={partStyle("bb")}>
           <circle
-            cx="442"
-            cy="355"
-            r="33"
-            fill={partColor("bb", "#292524", "#92400e")}
+            cx="426"
+            cy="364"
+            r="28"
+            fill={partColor("bb", "#24211e", "#92400e")}
             stroke={partStroke("bb", "#78716c", "#fbbf24")}
             strokeWidth="3"
-            strokeDasharray="7 3"
+            strokeDasharray="6.5 3"
           />
           <circle
-            cx="442"
-            cy="355"
-            r="19"
-            fill={partColor("bb", "#44403c", "#f59e0b")}
+            cx="426"
+            cy="364"
+            r="17"
+            fill={partColor("bb", "#3f3b36", "#f59e0b")}
             stroke={partStroke("bb", "#a8a29e", "#fde68a")}
             strokeWidth="2"
           />
-          <line
-            x1="442"
-            y1="355"
-            x2="504"
-            y2="392"
-            stroke={partColor("bb", "#57534e", "#fbbf24")}
-            strokeWidth="12"
-            strokeLinecap="round"
-          />
           <rect
-            x="488"
-            y="386"
-            width="34"
-            height="10"
-            rx="4"
-            fill={partColor("bb", "#292524", "#f59e0b")}
+            x="420"
+            y="357"
+            width="80"
+            height="14"
+            rx="7"
+            fill={partColor("bb", "#38342f", "#f59e0b")}
             stroke={partStroke("bb", "#78716c", "#fde68a")}
-            strokeWidth="1.5"
+            strokeWidth="1.6"
+          />
+          <circle
+            cx="492"
+            cy="364"
+            r="4.5"
+            fill={partColor("bb", "#1c1917", "#fef08a")}
           />
         </g>
 
         {/* 7. HUBS & THRU-AXLES */}
         <g className="transition-opacity duration-200" style={partStyle("hubs")}>
-          {[220, 740].map((cx) => (
+          {[216, 744].map((cx) => (
             <g key={`hub-${cx}`}>
               <circle
                 cx={cx}
-                cy="345"
+                cy="352"
                 r="17"
                 fill={partColor("hubs", "#44403c", "#f59e0b")}
                 stroke={partStroke("hubs", "#a8a29e", "#fde68a")}
-                strokeWidth="2.5"
+                strokeWidth="2.4"
               />
               <circle
                 cx={cx}
-                cy="345"
+                cy="352"
                 r="6"
                 fill={partColor("hubs", "#1c1917", "#fef08a")}
               />
