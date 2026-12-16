@@ -66,16 +66,16 @@ function EnduroWorkshopSvg({ activePart }) {
         {/* Per-component masks over the real Propain Enduro silhouette (x=124, y=128, w=712, h=408) */}
         <mask id="mask-wheels">
           <rect x="0" y="0" width="960" height="560" fill="black" />
-          <circle cx="262.6" cy="398.0" r="106" fill="white" />
-          <circle cx="700.7" cy="397.5" r="106" fill="white" />
+          <circle cx="262.6" cy="398.0" r="109" fill="white" />
+          <circle cx="700.7" cy="397.5" r="105" fill="white" />
         </mask>
 
         <mask id="mask-tubeless">
           <rect x="0" y="0" width="960" height="560" fill="black" />
-          <circle cx="262.6" cy="398.0" r="136" fill="white" />
-          <circle cx="262.6" cy="398.0" r="96" fill="black" />
-          <circle cx="700.7" cy="397.5" r="136" fill="white" />
-          <circle cx="700.7" cy="397.5" r="96" fill="black" />
+          <circle cx="262.6" cy="398.0" r="137" fill="white" />
+          <circle cx="262.6" cy="398.0" r="103" fill="black" />
+          <circle cx="700.7" cy="397.5" r="133" fill="white" />
+          <circle cx="700.7" cy="397.5" r="99" fill="black" />
         </mask>
 
         <mask id="mask-brakes">
@@ -107,12 +107,44 @@ function EnduroWorkshopSvg({ activePart }) {
 
         <mask id="mask-frame">
           <rect x="0" y="0" width="960" height="560" fill="black" />
-          <rect x="240" y="128" width="500" height="360" fill="white" />
-          <circle cx="262.6" cy="398.0" r="106" fill="black" />
-          <circle cx="700.7" cy="397.5" r="106" fill="black" />
-          <path d="M632 308 L710 402 L690 414 L615 322 Z" fill="white" />
-          <circle cx="416.0" cy="413.5" r="36" fill="black" />
-          <rect x="404" y="396" width="96" height="34" rx="16" fill="black" />
+          {/* Main frame, shock, dropper, saddle, cockpit & upper fork */}
+          <rect x="295" y="128" width="375" height="330" fill="white" />
+          {/* Punch out BOTH full wheels including outer knobby tires */}
+          <circle cx="262.6" cy="398.0" r="139" fill="black" />
+          <circle cx="700.7" cy="397.5" r="134" fill="black" />
+          {/* Restore ONLY the tight seatstay, chainstay & front ZEB fork lower leg */}
+          <line
+            x1="280"
+            y1="386"
+            x2="414"
+            y2="324"
+            stroke="white"
+            strokeWidth="15"
+            strokeLinecap="round"
+          />
+          <line
+            x1="286"
+            y1="408"
+            x2="406"
+            y2="417"
+            stroke="white"
+            strokeWidth="15"
+            strokeLinecap="round"
+          />
+          <line
+            x1="627"
+            y1="282"
+            x2="695"
+            y2="394"
+            stroke="white"
+            strokeWidth="22"
+            strokeLinecap="round"
+          />
+          {/* Keep hubs, cassette center & BB/crankset excluded */}
+          <circle cx="262.6" cy="398.0" r="24" fill="black" />
+          <circle cx="700.7" cy="397.5" r="18" fill="black" />
+          <circle cx="416.0" cy="413.5" r="32" fill="black" />
+          <rect x="408" y="400" width="90" height="28" rx="14" fill="black" />
         </mask>
       </defs>
 
