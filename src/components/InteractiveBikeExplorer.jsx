@@ -63,26 +63,26 @@ function EnduroWorkshopSvg({ activePart }) {
           <stop offset="100%" stopColor="#161412" stopOpacity="0" />
         </linearGradient>
 
-        {/* Per-component masks over the real Propain Enduro silhouette (x=124, y=128, w=712, h=408) */}
+        {/* Per-component masks calibrated to true wheel centers (258.8, 403.7) & (700.4, 403.7) */}
         <mask id="mask-wheels">
           <rect x="0" y="0" width="960" height="560" fill="black" />
-          <circle cx="262.6" cy="398.0" r="109" fill="white" />
-          <circle cx="700.7" cy="397.5" r="106" fill="white" />
+          <circle cx="258.8" cy="403.7" r="110.0" fill="white" />
+          <circle cx="700.4" cy="403.7" r="110.0" fill="white" />
           {/* Exclude rear cassette, caliper, derailleur, chain & rear stays */}
-          <circle cx="262.6" cy="398.0" r="40" fill="black" />
-          <ellipse cx="264" cy="358" rx="16" ry="10" fill="black" />
+          <circle cx="258.8" cy="403.7" r="40" fill="black" />
+          <ellipse cx="262" cy="364" rx="16" ry="10" fill="black" />
           <line
-            x1="274"
-            y1="422"
-            x2="248"
-            y2="474"
+            x1="270"
+            y1="424"
+            x2="246"
+            y2="476"
             stroke="black"
             strokeWidth="28"
             strokeLinecap="round"
           />
           <line
-            x1="262"
-            y1="378"
+            x1="260"
+            y1="380"
             x2="416"
             y2="398"
             stroke="black"
@@ -90,7 +90,7 @@ function EnduroWorkshopSvg({ activePart }) {
             strokeLinecap="round"
           />
           <line
-            x1="252"
+            x1="250"
             y1="478"
             x2="416"
             y2="434"
@@ -99,58 +99,58 @@ function EnduroWorkshopSvg({ activePart }) {
             strokeLinecap="round"
           />
           <line
-            x1="280"
-            y1="386"
+            x1="276"
+            y1="392"
             x2="414"
-            y2="324"
+            y2="326"
             stroke="black"
             strokeWidth="22"
             strokeLinecap="round"
           />
           <line
-            x1="286"
-            y1="408"
+            x1="280"
+            y1="410"
             x2="406"
-            y2="417"
+            y2="419"
             stroke="black"
             strokeWidth="22"
             strokeLinecap="round"
           />
           {/* Exclude front rotor, caliper & ZEB fork lower leg */}
-          <circle cx="700.7" cy="397.5" r="39" fill="black" />
-          <ellipse cx="672" cy="397" rx="15" ry="20" fill="black" />
+          <circle cx="700.4" cy="403.7" r="38.5" fill="black" />
+          <ellipse cx="672" cy="401" rx="15" ry="19" fill="black" />
           <line
             x1="627"
             y1="282"
-            x2="695"
-            y2="394"
+            x2="696"
+            y2="400"
             stroke="black"
-            strokeWidth="30"
+            strokeWidth="28"
             strokeLinecap="round"
           />
         </mask>
 
         <mask id="mask-tubeless">
           <rect x="0" y="0" width="960" height="560" fill="black" />
-          <circle cx="262.6" cy="398.0" r="136" fill="white" />
-          <circle cx="262.6" cy="398.0" r="105" fill="black" />
-          <circle cx="700.7" cy="397.5" r="133" fill="white" />
-          <circle cx="700.7" cy="397.5" r="103" fill="black" />
-          {/* Exclude rear stays & ZEB fork crossing over the tires */}
+          <circle cx="258.8" cy="403.7" r="129.5" fill="white" />
+          <circle cx="258.8" cy="403.7" r="110.0" fill="black" />
+          <circle cx="700.4" cy="403.7" r="129.5" fill="white" />
+          <circle cx="700.4" cy="403.7" r="110.0" fill="black" />
+          {/* Exclude rear stays, ZEB fork & BB/chainring near rear tire edge */}
           <line
-            x1="280"
-            y1="386"
+            x1="276"
+            y1="392"
             x2="414"
-            y2="324"
+            y2="326"
             stroke="black"
-            strokeWidth="22"
+            strokeWidth="20"
             strokeLinecap="round"
           />
           <line
-            x1="286"
-            y1="408"
+            x1="280"
+            y1="410"
             x2="406"
-            y2="417"
+            y2="419"
             stroke="black"
             strokeWidth="22"
             strokeLinecap="round"
@@ -158,32 +158,33 @@ function EnduroWorkshopSvg({ activePart }) {
           <line
             x1="627"
             y1="282"
-            x2="695"
-            y2="394"
+            x2="696"
+            y2="400"
             stroke="black"
-            strokeWidth="30"
+            strokeWidth="28"
             strokeLinecap="round"
           />
+          <circle cx="416.0" cy="413.5" r="30" fill="black" />
         </mask>
 
         <mask id="mask-brakes">
           <rect x="0" y="0" width="960" height="560" fill="black" />
-          {/* Exact 203mm front disc rotor (r=38.5) + front caliper */}
-          <circle cx="700.7" cy="397.5" r="38.5" fill="white" />
-          <ellipse cx="672" cy="397" rx="13" ry="18" fill="white" />
+          {/* Exact 203mm front disc rotor (r=38) + front caliper */}
+          <circle cx="700.4" cy="403.7" r="38" fill="white" />
+          <ellipse cx="672" cy="401" rx="13" ry="17" fill="white" />
           {/* Exclude ZEB fork lower leg & front axle cap */}
           <line
             x1="646"
-            y1="318"
-            x2="692"
-            y2="391"
+            y1="320"
+            x2="694"
+            y2="397"
             stroke="black"
             strokeWidth="22"
             strokeLinecap="round"
           />
-          <circle cx="700.7" cy="397.5" r="14" fill="black" />
+          <circle cx="700.4" cy="403.7" r="13" fill="black" />
           {/* Rear brake caliper peeking above rear dropout */}
-          <ellipse cx="264" cy="358" rx="14" ry="8" fill="white" />
+          <ellipse cx="262" cy="364" rx="14" ry="8" fill="white" />
           {/* Brake lever & curved front brake hose */}
           <rect x="596" y="144" width="44" height="28" rx="8" fill="white" />
           <path
@@ -197,8 +198,8 @@ function EnduroWorkshopSvg({ activePart }) {
 
         <mask id="mask-hubs">
           <rect x="0" y="0" width="960" height="560" fill="black" />
-          <circle cx="262.6" cy="398.0" r="16" fill="white" />
-          <circle cx="700.7" cy="397.5" r="15" fill="white" />
+          <circle cx="258.8" cy="403.7" r="15" fill="white" />
+          <circle cx="700.4" cy="403.7" r="14" fill="white" />
         </mask>
 
         <mask id="mask-bb">
@@ -209,19 +210,19 @@ function EnduroWorkshopSvg({ activePart }) {
 
         <mask id="mask-drivetrain">
           <rect x="0" y="0" width="960" height="560" fill="black" />
-          <circle cx="262.6" cy="398.0" r="39.5" fill="white" />
+          <circle cx="258.8" cy="403.7" r="39.5" fill="white" />
           <line
-            x1="274"
-            y1="422"
-            x2="248"
-            y2="474"
+            x1="270"
+            y1="424"
+            x2="246"
+            y2="476"
             stroke="white"
             strokeWidth="26"
             strokeLinecap="round"
           />
           <line
-            x1="262"
-            y1="378"
+            x1="260"
+            y1="380"
             x2="416"
             y2="398"
             stroke="white"
@@ -231,7 +232,7 @@ function EnduroWorkshopSvg({ activePart }) {
           <line
             x1="416"
             y1="434"
-            x2="252"
+            x2="250"
             y2="478"
             stroke="white"
             strokeWidth="6"
@@ -239,24 +240,24 @@ function EnduroWorkshopSvg({ activePart }) {
           />
           {/* Exclude rear stays crossing over cassette */}
           <line
-            x1="280"
-            y1="386"
+            x1="276"
+            y1="392"
             x2="414"
-            y2="324"
+            y2="326"
             stroke="black"
             strokeWidth="17"
             strokeLinecap="round"
           />
           <line
-            x1="286"
-            y1="408"
+            x1="280"
+            y1="410"
             x2="406"
-            y2="417"
+            y2="419"
             stroke="black"
             strokeWidth="17"
             strokeLinecap="round"
           />
-          <circle cx="262.6" cy="398.0" r="14" fill="black" />
+          <circle cx="258.8" cy="403.7" r="13" fill="black" />
         </mask>
 
         <mask id="mask-frame">
@@ -264,23 +265,23 @@ function EnduroWorkshopSvg({ activePart }) {
           {/* Main frame, shock, dropper, saddle, cockpit & upper fork */}
           <rect x="295" y="128" width="375" height="330" fill="white" />
           {/* Punch out BOTH full wheels including outer knobby tires */}
-          <circle cx="262.6" cy="398.0" r="139" fill="black" />
-          <circle cx="700.7" cy="397.5" r="134" fill="black" />
+          <circle cx="258.8" cy="403.7" r="130.5" fill="black" />
+          <circle cx="700.4" cy="403.7" r="130.5" fill="black" />
           {/* Restore ONLY the tight seatstay, chainstay & front ZEB fork lower leg */}
           <line
-            x1="280"
-            y1="386"
+            x1="276"
+            y1="392"
             x2="414"
-            y2="324"
+            y2="326"
             stroke="white"
             strokeWidth="15"
             strokeLinecap="round"
           />
           <line
-            x1="286"
-            y1="408"
+            x1="282"
+            y1="411"
             x2="406"
-            y2="417"
+            y2="419"
             stroke="white"
             strokeWidth="15"
             strokeLinecap="round"
@@ -288,15 +289,15 @@ function EnduroWorkshopSvg({ activePart }) {
           <line
             x1="627"
             y1="282"
-            x2="695"
-            y2="394"
+            x2="696"
+            y2="400"
             stroke="white"
             strokeWidth="22"
             strokeLinecap="round"
           />
           {/* Keep hubs, cassette center & BB/crankset excluded */}
-          <circle cx="262.6" cy="398.0" r="24" fill="black" />
-          <circle cx="700.7" cy="397.5" r="18" fill="black" />
+          <circle cx="258.8" cy="403.7" r="22" fill="black" />
+          <circle cx="700.4" cy="403.7" r="17" fill="black" />
           <circle cx="416.0" cy="413.5" r="32" fill="black" />
           <rect x="408" y="400" width="90" height="28" rx="14" fill="black" />
         </mask>
@@ -749,7 +750,7 @@ function EnduroWorkshopSvg({ activePart }) {
             preserveAspectRatio="xMidYMid meet"
             mask={`url(#mask-${activePart})`}
             style={{
-              filter: "drop-shadow(0 0 10px rgba(245, 158, 11, 0.55))",
+              filter: "drop-shadow(0 0 2.5px rgba(245, 158, 11, 0.45))",
             }}
           />
         ) : null}
