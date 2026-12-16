@@ -18,6 +18,7 @@ import {
   Zap,
 } from "lucide-react";
 import { formatCLP } from "../services/storage";
+import InteractiveBikeExplorer from "./InteractiveBikeExplorer";
 import {
   CATEGORY_META,
   getCategoryMeta,
@@ -478,6 +479,12 @@ export default function ServicesShowcase({ services = [], onSelectServiceToBook 
         </div>
       ) : (
         <div className="space-y-8">
+          <InteractiveBikeExplorer
+            services={orderedServices}
+            onOpenDetail={setActiveService}
+            onSelectToBook={onSelectServiceToBook}
+          />
+
           {/* Category Filter Bar */}
           {categoryTabs.length > 2 ? (
             <div
