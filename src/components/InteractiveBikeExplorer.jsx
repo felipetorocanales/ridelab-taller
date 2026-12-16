@@ -798,6 +798,13 @@ function TooltipServicePrice({ service }) {
 }
 
 function ZoneServicesCard({ zone, onClose, onOpenDetail, onSelectToBook }) {
+  const gridColsClass =
+    zone.services.length === 1
+      ? "grid-cols-1 max-w-md"
+      : zone.services.length === 2
+      ? "grid-cols-1 sm:grid-cols-2"
+      : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3";
+
   return (
     <div className="flex flex-col text-left">
       {/* Zone Header */}
@@ -809,7 +816,7 @@ function ZoneServicesCard({ zone, onClose, onOpenDetail, onSelectToBook }) {
             {zone.services.length}{" "}
             {zone.services.length === 1 ? "ítem disponible" : "ítems disponibles"}
           </span>
-          <h4 className="mt-0.5 text-sm font-black tracking-tight text-white">
+          <h4 className="mt-0.5 text-sm font-black tracking-tight text-white sm:text-base">
             {zone.label}
           </h4>
           <p className="text-[11px] text-stone-400">{zone.subtitle}</p>
@@ -825,8 +832,8 @@ function ZoneServicesCard({ zone, onClose, onOpenDetail, onSelectToBook }) {
         </button>
       </div>
 
-      {/* Services List */}
-      <div className="mt-3 max-h-60 space-y-2.5 overflow-y-auto pr-1">
+      {/* Horizontal Responsive Services Grid */}
+      <div className={`mt-3.5 grid gap-3 ${gridColsClass}`}>
         {zone.services.map((service) => {
           const parsed = parseServiceDescription(service.description);
           const canBookDirectly = service.showInBooking !== false;
@@ -834,15 +841,17 @@ function ZoneServicesCard({ zone, onClose, onOpenDetail, onSelectToBook }) {
           return (
             <div
               key={service.id || service.code || service.name}
-              className="rounded-xl border border-stone-800 bg-stone-950/75 p-3 transition hover:border-amber-500/40"
+              className="flex flex-col justify-between rounded-xl border border-stone-800 bg-stone-950/80 p-3.5 transition hover:border-amber-500/40"
             >
-              <p className="text-xs font-bold leading-snug text-white">
-                {service.name}
-              </p>
+              <div>
+                <p className="text-xs font-bold leading-snug text-white">
+                  {service.name}
+                </p>
 
-              <TooltipServicePrice service={service} />
+                <TooltipServicePrice service={service} />
+              </div>
 
-              <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-stone-800/80 pt-2">
+              <div className="mt-3 flex items-center justify-between gap-2 border-t border-stone-800/80 pt-2.5">
                 {parsed.hasMoreDetail ? (
                   <button
                     type="button"
@@ -878,85 +887,30 @@ function ZoneServicesCard({ zone, onClose, onOpenDetail, onSelectToBook }) {
   );
 }
 
-function getDesktopTooltipPosition(zone) {
-  switch (zone.placement) {
-    case "left-top":
-      return {
-        right: `calc(${100 - zone.x}% + 22px)`,
-        top: "8%",
-      };
-    case "left-mid":
-      return {
-        right: `calc(${100 - zone.x}% + 22px)`,
-        top: "18%",
-      };
-    case "left-bottom":
-      return {
-        right: `calc(${100 - zone.x}% + 22px)`,
-        bottom: "8%",
-      };
-    case "right-mid":
-      return {
-        left: `calc(${zone.x}% + 22px)`,
-        top: "18%",
-      };
-    case "right-bottom":
-      return {
-        left: `calc(${zone.x}% + 22px)`,
-        bottom: "8%",
-      };
-    case "right-top":
-    default:
-      return {
-        left: `calc(${zone.x}% + 22px)`,
-        top: "8%",
-      };
-  }
-}
-
 export default function InteractiveBikeExplorer({
   services = [],
   onOpenDetail,
   onSelectToBook,
 }) {
   const hotspots = useMemo(() => buildBikeHotspots(services), [services]);
-  const [hoveredId, setHoveredId] = useState(null);
-  const [pinnedId, setPinnedId] = useState(null);
-  const closeTimerRef = useRef(null);
+  const [activeId, setActiveId] = useState(null);
   const containerRef = useRef(null);
 
-  const activeId = pinnedId || hoveredId;
   const activeZone = useMemo(
     () => hotspots.find((z) => z.id === activeId) || null,
     [hotspots, activeId]
   );
 
-  const cancelScheduledClose = () => {
-    if (closeTimerRef.current) {
-      clearTimeout(closeTimerRef.current);
-      closeTimerRef.current = null;
-    }
-  };
-
-  const scheduleClose = () => {
-    cancelScheduledClose();
-    closeTimerRef.current = setTimeout(() => {
-      setHoveredId(null);
-    }, 200);
-  };
-
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === "Escape") {
-        setPinnedId(null);
-        setHoveredId(null);
+        setActiveId(null);
       }
     };
 
     const handlePointerDownOutside = (e) => {
       if (containerRef.current && !containerRef.current.contains(e.target)) {
-        setPinnedId(null);
-        setHoveredId(null);
+        setActiveId(null);
       }
     };
 
@@ -964,7 +918,6 @@ export default function InteractiveBikeExplorer({
     document.addEventListener("pointerdown", handlePointerDownOutside);
 
     return () => {
-      cancelScheduledClose();
       window.removeEventListener("keydown", handleKeyDown);
       document.removeEventListener("pointerdown", handlePointerDownOutside);
     };
@@ -972,15 +925,13 @@ export default function InteractiveBikeExplorer({
 
   if (hotspots.length === 0) return null;
 
-  const handleOpenDetailFromTooltip = (service) => {
-    setPinnedId(null);
-    setHoveredId(null);
+  const handleOpenDetailFromPanel = (service) => {
+    setActiveId(null);
     if (onOpenDetail) onOpenDetail(service);
   };
 
-  const handleBookFromTooltip = (service) => {
-    setPinnedId(null);
-    setHoveredId(null);
+  const handleBookFromPanel = (service) => {
+    setActiveId(null);
     if (onSelectToBook) onSelectToBook(service);
   };
 
@@ -1005,7 +956,7 @@ export default function InteractiveBikeExplorer({
         <div className="absolute left-1/2 top-1/2 h-72 w-3/4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-amber-500/10 blur-3xl" />
       </div>
 
-      {/* Header Row */}
+      {/* 1. Header Row */}
       <div className="relative z-10 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/25 bg-amber-500/15 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.14em] text-amber-300">
@@ -1026,8 +977,8 @@ export default function InteractiveBikeExplorer({
         </div>
       </div>
 
-      {/* Workshop + Bike Canvas & Hotspots Stage */}
-      <div className="relative z-20 mt-3 mx-auto w-full max-w-4xl">
+      {/* 2. Unobstructed Workshop + Bike Canvas & Hotspots Stage */}
+      <div className="relative z-20 mx-auto mt-3 w-full max-w-4xl">
         <div className="relative aspect-[960/560] w-full">
           <EnduroWorkshopSvg activePart={activeZone?.svgPart || null} />
 
@@ -1040,17 +991,11 @@ export default function InteractiveBikeExplorer({
                 key={zone.id}
                 style={{ left: `${zone.x}%`, top: `${zone.y}%` }}
                 className="absolute z-20 -translate-x-1/2 -translate-y-1/2"
-                onMouseEnter={() => {
-                  cancelScheduledClose();
-                  setHoveredId(zone.id);
-                }}
-                onMouseLeave={scheduleClose}
+                onMouseEnter={() => setActiveId(zone.id)}
               >
                 <button
                   type="button"
-                  onClick={() =>
-                    setPinnedId((prev) => (prev === zone.id ? null : zone.id))
-                  }
+                  onClick={() => setActiveId(zone.id)}
                   aria-label={`${zone.label} (${zone.services.length} ítems)`}
                   aria-expanded={isActive}
                   className={`group relative flex h-7 w-7 items-center justify-center rounded-full border transition-all duration-200 sm:h-8 sm:w-8 ${
@@ -1069,58 +1014,23 @@ export default function InteractiveBikeExplorer({
                   </span>
                 </button>
 
-                {/* Micro-tag when idle on lg+ */}
-                {!isActive ? (
-                  <span className="pointer-events-none absolute left-1/2 top-full mt-1 hidden -translate-x-1/2 whitespace-nowrap rounded-md border border-stone-700/80 bg-stone-950/90 px-1.5 py-0.5 text-[9px] font-bold tracking-wide text-stone-200 shadow lg:block">
-                    {zone.shortLabel}
-                  </span>
-                ) : null}
+                {/* Micro-tag always visible on lg+ */}
+                <span
+                  className={`pointer-events-none absolute left-1/2 top-full mt-1 hidden -translate-x-1/2 whitespace-nowrap rounded-md border px-1.5 py-0.5 text-[9px] font-bold tracking-wide shadow lg:block ${
+                    isActive
+                      ? "border-amber-300 bg-amber-500 text-stone-950"
+                      : "border-stone-700/80 bg-stone-950/90 text-stone-200"
+                  }`}
+                >
+                  {zone.shortLabel}
+                </span>
               </div>
             );
           })}
-
-          {/* Desktop Floating Tooltip (md+) */}
-          {activeZone ? (
-            <div
-              style={getDesktopTooltipPosition(activeZone)}
-              onMouseEnter={cancelScheduledClose}
-              onMouseLeave={scheduleClose}
-              className="animate-fade-in absolute z-30 hidden w-72 rounded-2xl border border-stone-700/90 bg-stone-900/95 p-4 shadow-2xl backdrop-blur-md md:block lg:w-80"
-            >
-              <ZoneServicesCard
-                zone={activeZone}
-                onClose={() => {
-                  setPinnedId(null);
-                  setHoveredId(null);
-                }}
-                onOpenDetail={handleOpenDetailFromTooltip}
-                onSelectToBook={handleBookFromTooltip}
-              />
-            </div>
-          ) : null}
         </div>
       </div>
 
-      {/* Mobile Docked Inspection Panel */}
-      {activeZone ? (
-        <div className="animate-sheet-in relative z-20 mt-3 rounded-2xl border border-stone-700/90 bg-stone-900/95 p-4 shadow-xl md:hidden">
-          <ZoneServicesCard
-            zone={activeZone}
-            onClose={() => {
-              setPinnedId(null);
-              setHoveredId(null);
-            }}
-            onOpenDetail={handleOpenDetailFromTooltip}
-            onSelectToBook={handleBookFromTooltip}
-          />
-        </div>
-      ) : (
-        <p className="relative z-10 mt-2 text-center text-[11px] text-stone-400 md:hidden">
-          Toca un punto numerado en la bicicleta o taller, o elige una zona abajo
-        </p>
-      )}
-
-      {/* Bottom Quick-Select Component Pills */}
+      {/* 3. Quick-Select Component Pills */}
       <div className="no-scrollbar relative z-10 mt-4 flex items-center gap-1.5 overflow-x-auto pb-0.5 sm:flex-wrap sm:justify-center">
         {hotspots.map((zone) => {
           const isActive = activeId === zone.id;
@@ -1128,14 +1038,8 @@ export default function InteractiveBikeExplorer({
             <button
               key={`pill-${zone.id}`}
               type="button"
-              onMouseEnter={() => {
-                cancelScheduledClose();
-                setHoveredId(zone.id);
-              }}
-              onMouseLeave={scheduleClose}
-              onClick={() =>
-                setPinnedId((prev) => (prev === zone.id ? null : zone.id))
-              }
+              onMouseEnter={() => setActiveId(zone.id)}
+              onClick={() => setActiveId(zone.id)}
               className={`inline-flex flex-shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-bold transition ${
                 isActive
                   ? "border-amber-400 bg-amber-500 text-stone-950 shadow-sm"
@@ -1156,6 +1060,22 @@ export default function InteractiveBikeExplorer({
           );
         })}
       </div>
+
+      {/* 4. Docked Full-Width Detail Panel (below bike & pills on all screens) */}
+      {activeZone ? (
+        <div className="animate-fade-in relative z-20 mt-4 rounded-2xl border border-stone-700/90 bg-stone-900/95 p-4 shadow-xl sm:p-5">
+          <ZoneServicesCard
+            zone={activeZone}
+            onClose={() => setActiveId(null)}
+            onOpenDetail={handleOpenDetailFromPanel}
+            onSelectToBook={handleBookFromPanel}
+          />
+        </div>
+      ) : (
+        <p className="relative z-10 mt-4 rounded-2xl border border-dashed border-stone-800 bg-stone-950/40 px-4 py-3 text-center text-xs text-stone-400">
+          Pasa el mouse o toca cualquier punto de la bicicleta o del taller para ver aquí sus servicios, detalles y agendar.
+        </p>
+      )}
     </div>
   );
 }
