@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { INITIAL_SERVICES } from "../data/serviceCatalog";
 import { formatCLP, getLocalDateISO } from "../services/storage";
+import ServicesShowcase from "./ServicesShowcase";
 import confetti from "canvas-confetti";
 
 const InstagramIcon = ({ className = "w-4 h-4" }) => (
@@ -26,6 +27,9 @@ const HERO_GALLERY_IMAGES = [
   { src: "./hero-gallery/05-ruedas.jpg", alt: "Centrado de rueda MTB en banco de precisión" },
 ];
 
+const getBookingOptionLabel = (service) =>
+  `${service.name} (${service.priceLabel ? service.priceLabel : formatCLP(service.price)})`;
+
 export default function WorkshopPublicPage({ onOpenIntranet, onBookingSubmitted, services = [] }) {
   const activeServices = (services.length > 0 ? services : INITIAL_SERVICES)
     .filter((s) => s.active !== false)
@@ -34,7 +38,7 @@ export default function WorkshopPublicPage({ onOpenIntranet, onBookingSubmitted,
   const landingServices = activeServices.filter((s) => s.showInLanding);
   const bookingServices = activeServices.filter((s) => s.showInBooking !== false);
   const defaultBookingOption = bookingServices[0]
-    ? `${bookingServices[0].name} (${formatCLP(bookingServices[0].price)})`
+    ? getBookingOptionLabel(bookingServices[0])
     : "Mantención Completa MTB ($55.000)";
 
   const [booking, setBooking] = useState(() => ({
@@ -43,13 +47,35 @@ export default function WorkshopPublicPage({ onOpenIntranet, onBookingSubmitted,
     bikeBrand: "",
     bikeModel: "",
     bikeType: "mtb",
-    serviceDescription: defaultBookingOption,
+    serviceDescription: "",
     notes: "",
     date: getLocalDateISO(new Date(Date.now() + 24 * 60 * 60 * 1000)),
   }));
 
   const [submitted, setSubmitted] = useState(false);
   const [bookingCode, setBookingCode] = useState("");
+
+  const selectedServiceDescription = booking.serviceDescription || defaultBookingOption;
+
+  const handleSelectServiceToBook = (service) => {
+    const canBookDirectly = service.showInBooking !== false;
+    setSubmitted(false);
+    setBooking((prev) => ({
+      ...prev,
+      serviceDescription: canBookDirectly
+        ? getBookingOptionLabel(service)
+        : "Otro servicio personalizado",
+      notes:
+        !canBookDirectly && !prev.notes.trim()
+          ? `Interesado en: ${service.name}`
+          : prev.notes,
+    }));
+
+    const target = document.getElementById("agendar");
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
 
   const handleBookingSubmit = async (e) => {
     e.preventDefault();
@@ -60,7 +86,7 @@ export default function WorkshopPublicPage({ onOpenIntranet, onBookingSubmitted,
 
     // Determine estimated price from dynamic services catalog
     const matchedService = activeServices.find((s) =>
-      booking.serviceDescription.toLowerCase().includes((s.name || "").toLowerCase())
+      selectedServiceDescription.toLowerCase().includes((s.name || "").toLowerCase())
     );
     const estimatedPrice = matchedService ? Number(matchedService.price) || 0 : 50000;
 
@@ -71,11 +97,11 @@ export default function WorkshopPublicPage({ onOpenIntranet, onBookingSubmitted,
       bikeModel: booking.bikeModel.trim(),
       bikeType: booking.bikeType,
       notes: booking.notes ? `Agendado en línea: ${booking.notes}` : "Agendado en línea por el cliente",
-      serviceType: booking.serviceDescription,
+      serviceType: selectedServiceDescription,
       items: [
         {
           id: "online-" + Date.now(),
-          description: booking.serviceDescription,
+          description: selectedServiceDescription,
           price: estimatedPrice,
         },
       ],
@@ -105,7 +131,7 @@ export default function WorkshopPublicPage({ onOpenIntranet, onBookingSubmitted,
     const msg = `¡Hola RIDE LAB! 🚵‍♂️ Acabo de agendar una mantención a través de su sitio web:
 • *Nombre:* ${booking.clientName}
 • *Bici:* ${booking.bikeBrand} ${booking.bikeModel}
-• *Servicio:* ${booking.serviceDescription}
+• *Servicio:* ${selectedServiceDescription}
 • *Fecha preferida:* ${booking.date}
 • *Código:* ${bookingCode}
 
@@ -115,7 +141,7 @@ export default function WorkshopPublicPage({ onOpenIntranet, onBookingSubmitted,
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans antialiased flex flex-col">
+    <div className="min-h-screen bg-[#f6f4ef] text-stone-900 font-sans antialiased flex flex-col">
       {/* Top Header */}
       <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 pt-[env(safe-area-inset-top)] backdrop-blur">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-2.5 sm:gap-3 sm:py-3">
@@ -188,7 +214,7 @@ export default function WorkshopPublicPage({ onOpenIntranet, onBookingSubmitted,
           </div>
 
           {/* Readability gradient overlays */}
-          <div className="absolute inset-0 bg-gradient-to-b from-white/85 via-sand-50/75 to-slate-50/90" />
+          <div className="absolute inset-0 bg-gradient-to-b from-white/85 via-sand-50/75 to-[#f6f4ef]/95" />
           <div className="absolute inset-0 bg-gradient-to-r from-white/75 via-white/30 to-white/75" />
         </div>
 
@@ -231,48 +257,14 @@ export default function WorkshopPublicPage({ onOpenIntranet, onBookingSubmitted,
 
       {/* Main Content: Services Catalog + Booking Form */}
       <main className="max-w-5xl mx-auto px-4 py-12 flex-1 w-full space-y-12">
-        {/* Services Showcase */}
-        <section>
-          <div className="text-center max-w-xl mx-auto mb-8">
-            <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
-              Nuestros Servicios & Especialidades
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-500 mt-1">
-              Trabajamos con herramientas profesionales de precisión, torquímetros y repuestos de alta gama.
-            </p>
-          </div>
-
-          {landingServices.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-              {landingServices.map((s) => (
-                <div
-                  key={s.id || s.code || s.name}
-                  className="p-4 bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:border-amber-300 transition flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="flex items-start justify-between gap-2">
-                      <h3 className="font-bold text-slate-900 text-sm">{s.name}</h3>
-                      <span className="text-xs font-mono font-extrabold text-amber-900 bg-amber-50 px-2 py-0.5 rounded border border-amber-200 flex-shrink-0">
-                        {s.priceLabel ? s.priceLabel : formatCLP(s.price)}
-                      </span>
-                    </div>
-                    {s.description ? (
-                      <p className="text-xs text-slate-500 mt-2 leading-relaxed">{s.description}</p>
-                    ) : null}
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="p-6 bg-white rounded-2xl border border-slate-200 text-center text-xs text-slate-500">
-              Consulta por nuestros servicios disponibles en el formulario de agendamiento.
-            </div>
-          )}
-        </section>
+        <ServicesShowcase
+          services={landingServices}
+          onSelectServiceToBook={handleSelectServiceToBook}
+        />
 
         {/* Booking Form Section */}
         <section id="agendar" className="scroll-mt-20">
-          <div className="max-w-xl mx-auto bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xl">
+          <div className="max-w-xl mx-auto bg-white rounded-3xl p-6 sm:p-8 border border-stone-200/90 shadow-xl">
             <div className="text-center mb-6">
               <div className="w-12 h-12 bg-amber-100 text-amber-900 rounded-2xl flex items-center justify-center mx-auto mb-3">
                 <Calendar className="w-6 h-6" />
@@ -319,7 +311,7 @@ export default function WorkshopPublicPage({ onOpenIntranet, onBookingSubmitted,
                         bikeBrand: "",
                         bikeModel: "",
                         bikeType: "mtb",
-                        serviceDescription: defaultBookingOption,
+                        serviceDescription: "",
                         notes: "",
                         date: getLocalDateISO(new Date(Date.now() + 24 * 60 * 60 * 1000)),
                       });
@@ -394,12 +386,14 @@ export default function WorkshopPublicPage({ onOpenIntranet, onBookingSubmitted,
                     Servicio Requerido
                   </label>
                   <select
-                    value={booking.serviceDescription}
-                    onChange={(e) => setBooking({ ...booking, serviceDescription: e.target.value })}
+                    value={selectedServiceDescription}
+                    onChange={(e) => {
+                      setBooking({ ...booking, serviceDescription: e.target.value });
+                    }}
                     className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white font-medium"
                   >
                     {bookingServices.map((s) => {
-                      const label = `${s.name} (${s.priceLabel ? s.priceLabel : formatCLP(s.price)})`;
+                      const label = getBookingOptionLabel(s);
                       return (
                         <option key={s.id || s.code || s.name} value={label}>
                           {label}
